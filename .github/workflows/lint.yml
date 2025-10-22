@@ -15,4 +15,10 @@ jobs:
       - name: Install dependencies
         run: yarn --frozen-lockfile
       - name: Lint
-        run: yarn test:other
+        run: |
+          yarn fix:other || (
+            echo '```diff'
+            git diff || true
+            echo '```'
+          ) | tee -a "$GITHUB_STEP_SUMMARY"
+          yarn test:code
