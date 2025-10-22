@@ -16,7 +16,8 @@ jobs:
         run: yarn --frozen-lockfile
       - name: Lint
         run: |
-          yarn fix:other || (
+          yarn fix:other
+          (
             echo '```diff'
             git diff || true
             echo '```'
